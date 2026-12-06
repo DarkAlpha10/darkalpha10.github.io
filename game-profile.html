@@ -1,1103 +1,607 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="DarkAlpha10 Free Fire Gaming Profile">
-<title>DarkAlpha10 | Game Profile</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="./media/logo2.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-
-<style>
-:root {
-    --red: #ed252d;
-    --gold: #d9ae62;
-    --bg: #090909;
-    --panel: #141414;
-    --border: #292929;
-    --muted: #999;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background:
-        radial-gradient(ellipse at 10% 10%, #3b090922, transparent 40%),
-        radial-gradient(ellipse at 90% 90%, #5c3b1020, transparent 40%),
-        var(--bg);
-    color: white;
-    font-family: Inter, Arial, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.container {
-    width: min(1120px, calc(100% - 50px));
-    margin: auto;
-}
-
-/* HEADER - EXACT HOME NAVIGATION */
-
-header {
-    border-bottom: 1px solid var(--border);
-    background: #090909ed;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(14px);
-}
-
-.navbar {
-    min-height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo {
-    font-family: Orbitron, sans-serif;
-    font-weight: 900;
-    font-size: 19px;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-.logo span {
-    color: var(--red);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.nav-links a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    color: #aaa;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
-    padding: 14px 18px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    transition: .3s;
-}
-
-.nav-links a i {
-    font-size: 17px;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: white;
-    background: #ed252d12;
-    border-color: #ed252d55;
-}
-
-.nav-links a:hover i {
-    color: var(--red);
-    transform: scale(1.12);
-}
-
-.nav-links a.active {
-    color: white;
-    background: linear-gradient(135deg, #ed252d24, #ed252d08);
-    border-color: #ed252d66;
-    box-shadow: 0 0 20px #ed252d12;
-}
-
-.nav-links a.active i {
-    color: var(--red);
-}
-
-.nav-links a:active {
-    transform: scale(.96);
-}
-
-/* HERO */
-
-.hero {
-    text-align: center;
-    padding: 75px 0 45px;
-}
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    margin-bottom: 18px;
-}
-
-h1 {
-    font-family: Orbitron, sans-serif;
-    font-size: clamp(35px, 5vw, 58px);
-    line-height: 1.2;
-    letter-spacing: -1px;
-}
-
-h1 span {
-    color: var(--red);
-    text-shadow: 0 0 25px #ed252d44;
-}
-
-.hero-description {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 500px;
-    margin: 20px auto 0;
-}
-
-/* PLAYER PROFILE */
-
-.player-section {
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.player-card {
-    background: linear-gradient(145deg, #191919, #101010);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 30px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.player-card::before {
-    content: "";
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    background: #ed252d0b;
-    filter: blur(70px);
-    top: -120px;
-    left: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
-}
-
-.player-image {
-    width: 190px;
-    height: 190px;
-    margin: 0 auto 22px;
-    padding: 5px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--red), #242424 50%, var(--gold));
-    box-shadow: 0 10px 40px #000;
-    position: relative;
-}
-
-.player-image img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    border-radius: 50%;
-    background: #111;
-}
-
-.player-name {
-    font-family: Orbitron, sans-serif;
-    font-size: clamp(21px, 4vw, 30px);
-    color: white;
-    margin-bottom: 10px;
-    overflow-wrap: anywhere;
-}
-
-.player-guild {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 22px;
-}
-
-.player-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-}
-
-.player-tag {
-    background: #202020;
-    border: 1px solid #353535;
-    color: #bbb;
-    padding: 10px 15px;
-    border-radius: 9px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.player-tag i {
-    color: var(--red);
-    margin-right: 6px;
-}
-
-/* UID */
-
-.uid-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
-    padding: 18px 20px;
-    background: #111;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-}
-
-.uid-text {
-    color: #ddd;
-    font-family: Orbitron, sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    overflow-wrap: anywhere;
-}
-
-.uid-text span {
-    color: var(--gold);
-}
-
-.copy-btn {
-    border: 1px solid #713030;
-    background: #ed252d15;
-    color: white;
-    border-radius: 9px;
-    padding: 11px 16px;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: .3s;
-    font-family: Inter, sans-serif;
-}
-
-.copy-btn i {
-    color: var(--red);
-    margin-right: 6px;
-}
-
-.copy-btn:hover {
-    background: #ed252d2a;
-    border-color: var(--red);
-}
-
-.copy-btn:active {
-    transform: scale(.96);
-}
-
-/* SECTION HEADING */
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin: 55px 0 24px;
-}
-
-.section-heading h2 {
-    font-family: Orbitron, sans-serif;
-    font-size: 17px;
-    letter-spacing: 2px;
-    white-space: nowrap;
-}
-
-.section-heading .line {
-    height: 1px;
-    flex: 1;
-    background: linear-gradient(90deg, #8d2424, transparent);
-}
-
-/* STATISTICS */
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.stat-card {
-    min-width: 0;
-    min-height: 125px;
-    padding: 22px;
-    display: flex;
-    align-items: center;
-    gap: 17px;
-    background: linear-gradient(145deg, #191919, #101010);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    transition: .3s;
-}
-
-.stat-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--red);
-    box-shadow: 0 8px 25px #ed252d12;
-}
-
-.stat-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    color: var(--red);
-    background: #ed252d13;
-    border: 1px solid #ed252d25;
-    border-radius: 13px;
-    font-size: 19px;
-}
-
-.stat-info {
-    min-width: 0;
-}
-
-.stat-info small {
-    display: block;
-    color: #888;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 9px;
-}
-
-.stat-info strong {
-    display: block;
-    font-family: Orbitron, sans-serif;
-    font-size: 20px;
-    color: white;
-    overflow-wrap: anywhere;
-}
-
-/* RANK DETAILS */
-
-.rank-section {
-    margin-top: 45px;
-}
-
-.rank-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.rank-card {
-    padding: 23px;
-    background: linear-gradient(145deg, #191919, #101010);
-    border: 1px solid #4b3920;
-    border-radius: 15px;
-    transition: .3s;
-}
-
-.rank-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-}
-
-.rank-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.rank-icon {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    color: var(--gold);
-    background: #d9ae6215;
-    font-size: 17px;
-}
-
-.rank-top h3 {
-    font-family: Orbitron, sans-serif;
-    font-size: 13px;
-}
-
-.rank-level {
-    color: var(--gold);
-    font-family: Orbitron, sans-serif;
-    font-size: 23px;
-    font-weight: 800;
-}
-
-.rank-season {
-    display: block;
-    color: #888;
-    font-size: 11px;
-    margin-top: 8px;
-}
-
-/* GAME BUTTONS */
-
-.game-actions {
-    margin-top: 55px;
-    padding: 30px;
-    border: 1px solid #4b3920;
-    border-radius: 18px;
-    background: linear-gradient(110deg, #1c170f, #111);
-    text-align: center;
-}
-
-.game-actions h3 {
-    color: var(--gold);
-    font-family: Orbitron, sans-serif;
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.game-actions p {
-    color: #999;
-    font-size: 12px;
-    line-height: 1.8;
-    margin-bottom: 24px;
-}
-
-.action-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 21px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    transition: .3s;
-}
-
-.action-btn.primary {
-    background: var(--red);
-    color: white;
-    border: 1px solid var(--red);
-}
-
-.action-btn.secondary {
-    background: #d9ae6212;
-    color: var(--gold);
-    border: 1px solid #70552b;
-}
-
-.action-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px #0008;
-}
-
-.action-btn:active {
-    transform: scale(.97);
-}
-
-/* FOOTER */
-
-footer {
-    margin-top: 65px;
-    padding: 27px 0;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-footer span {
-    color: var(--red);
-}
-
-/* TABLET */
-
-@media (max-width: 850px) {
-    .container {
-        width: min(680px, calc(100% - 36px));
-    }
-
-    .hero {
-        padding: 55px 0 35px;
-    }
-}
-
-/* MOBILE - EXACT HOME NAVIGATION */
-
-@media (max-width: 520px) {
-    .container {
-        width: calc(100% - 30px);
-    }
-
-    .navbar {
-        min-height: 76px;
-        gap: 8px;
-    }
-
-    .logo {
-        font-size: 13px;
-        letter-spacing: 0;
-    }
-
-    .nav-links {
-        gap: 5px;
-    }
-
-    .nav-links a {
-        gap: 6px;
-        font-size: 9px;
-        letter-spacing: 0;
-        padding: 11px 9px;
-        border-radius: 8px;
-    }
-
-    .nav-links a i {
-        font-size: 14px;
-    }
-
-    .hero {
-        padding: 45px 0 35px;
-        gap: 30px;
-    }
-
-    .eyebrow {
-        font-size: 10px;
-        letter-spacing: 3px;
-    }
-
-    h1 {
-        font-size: clamp(32px, 9vw, 43px);
-        letter-spacing: -1px;
-    }
-
-    .hero-description {
-        font-size: 13px;
-        line-height: 1.9;
-    }
-
-    .player-card {
-        padding: 22px 15px;
-    }
-
-    .player-image {
-        width: 155px;
-        height: 155px;
-    }
-
-    .player-name {
-        font-size: 21px;
-    }
-
-    .uid-box {
-        padding: 15px;
-    }
-
-    .uid-text {
-        font-size: 11px;
-    }
-
-    .copy-btn {
-        padding: 10px 12px;
-    }
-
-    .section-heading h2 {
-        font-size: 13px;
-        letter-spacing: 1px;
-    }
-
-    .stats-grid,
-    .rank-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
-    }
-
-    .stat-card {
-        min-height: 115px;
-        padding: 14px 10px;
-        gap: 10px;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-    }
-
-    .stat-icon {
-        width: 37px;
-        height: 37px;
-        font-size: 15px;
-        border-radius: 10px;
-    }
-
-    .stat-info small {
-        font-size: 9px;
-        letter-spacing: 1px;
-        margin-bottom: 7px;
-    }
-
-    .stat-info strong {
-        font-size: 16px;
-    }
-
-    .rank-card {
-        padding: 15px 11px;
-    }
-
-    .rank-top {
-        gap: 8px;
-    }
-
-    .rank-top h3 {
-        font-size: 10px;
-    }
-
-    .rank-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 14px;
-    }
-
-    .rank-level {
-        font-size: 19px;
-    }
-
-    .game-actions {
-        padding: 22px 15px;
-    }
-
-    .game-actions h3 {
-        font-size: 17px;
-    }
-
-    .action-buttons {
-        flex-direction: column;
-    }
-
-    .action-btn {
-        width: 100%;
-    }
-
-    footer {
-        margin-top: 45px;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-}
-
-@media (max-width: 350px) {
-    .nav-links a {
-        gap: 4px;
-        font-size: 8px;
-        padding: 9px 6px;
-    }
-
-    .nav-links a i {
-        font-size: 12px;
-    }
-
-    .logo {
-        font-size: 11px;
-    }
-
-    h1 {
-        font-size: 30px;
-    }
-
-    .stat-info strong {
-        font-size: 14px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- HEADER -->
-
-<header>
-    <div class="container navbar">
-
-        <a href="index.html" class="logo">
-            DARK<span>ALPHA10</span>
-        </a>
-
-        <nav class="nav-links">
-
-            <a href="index.html">
-                <i class="fa-solid fa-house"></i>
-                <span>HOME</span>
-            </a>
-
-            <a href="game-profile.html" class="active">
-                <i class="fa-solid fa-gamepad"></i>
-                <span>GAME PROFILE</span>
-            </a>
-
-        </nav>
-
-    </div>
-</header>
-
-<main class="container">
-
-    <!-- HERO -->
-
-    <section class="hero">
-
-        <div class="eyebrow">FREE FIRE PLAYER PROFILE</div>
-
-        <h1>
-            DARK ALPHA<br>
-            <span>GAMING</span>
-        </h1>
-
-        <p class="hero-description">
-            Welcome to my gaming profile.
-            Discover my Free Fire identity,
-            player statistics and ranked achievements.
-        </p>
-    </style>
-    </section>
-
-    <!-- PLAYER PROFILE -->
-
-    <section class="player-section" id="player">
-
-        <div class="player-card">
-
-            <div class="player-image">
-                <img src="./media/gameprofile.png" alt="DarkAlpha10 Free Fire Profile">
-            </div>
-
-            <h2 class="player-name">hAmEeD_aMiRi</h2>
-
-            <div class="player-guild">
-                <i class="fa-solid fa-shield-halved"></i>
-                BAGHLAN_LION
-            </div>
-
-            <div class="player-tags">
-
-                <div class="player-tag">
-                    <i class="fa-solid fa-globe"></i>
-                    Middle East
-                </div>
-
-                <div class="player-tag">
-                    <i class="fa-solid fa-users"></i>
-                    Baghlan_Lion
-                </div>
-
-                <div class="player-tag">
-                    <i class="fa-solid fa-gamepad"></i>
-                    Free Fire
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- UID -->
-
-        <div class="uid-box">
-
-            <div class="uid-text">
-                UID: <span id="playerUID">15779024115</span>
-            </div>
-
-            <button class="copy-btn" id="copyUID" type="button">
-                <i class="fa-regular fa-copy"></i>
-                COPY UID
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- STATISTICS -->
-
-    <section>
-
-        <div class="section-heading">
-            <h2>PLAYER STATISTICS</h2>
-            <div class="line"></div>
-        </div>
-
-        <div class="stats-grid">
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-star"></i>
-                </div>
-
-                <div class="stat-info">
-                    <small>PLAYER LEVEL</small>
-                    <strong>42</strong>
-                </div>
-
-            </div>
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-heart"></i>
-                </div>
-
-                <div class="stat-info">
-                    <small>LIKES</small>
-                    <strong>250</strong>
-                </div>
-
-            </div>
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
-
-                <div class="stat-info">
-                    <small>BR RANKED</small>
-                    <strong>HEROIC</strong>
-                </div>
-
-            </div>
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-crosshairs"></i>
-                </div>
-
-                <div class="stat-info">
-                    <small>CS RANKED</small>
-                    <strong>HEROIC</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- RANK DETAILS -->
-
-    <section class="rank-section">
-
-        <div class="section-heading">
-            <h2>RANKED ACHIEVEMENTS</h2>
-            <div class="line"></div>
-        </div>
-
-        <div class="rank-grid">
-
-            <div class="rank-card">
-
-                <div class="rank-top">
-
-                    <div class="rank-icon">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-
-                    <h3>BATTLE ROYALE</h3>
-
-                </div>
-
-                <div class="rank-level">HEROIC</div>
-
-                <span class="rank-season">
-                    BR Ranked | Season 3
-                </span>
-
-            </div>
-
-            <div class="rank-card">
-
-                <div class="rank-top">
-
-                    <div class="rank-icon">
-                        <i class="fa-solid fa-crosshairs"></i>
-                    </div>
-
-                    <h3>CLASH SQUAD</h3>
-
-                </div>
-
-                <div class="rank-level">HEROIC</div>
-
-                <span class="rank-season">
-                    CS Ranked | Season 1
-                </span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- GAME ACTIONS -->
-
-    <section class="game-actions">
-
-        <h3>
-            <i class="fa-solid fa-gamepad"></i>
-            DARKALPHA10
-        </h3>
-
-        <p>
-            Free Fire Gaming Identity
-            <br>
-            Thanks for visiting my player profile.
-        </p>
-
-        <div class="action-buttons">
-
-            <a
-                href="https://play.google.com/store/apps/details?id=com.dts.freefireth"
-                target="_blank"
-                rel="noopener"
-                class="action-btn primary"
-            >
-                <i class="fa-solid fa-play"></i>
-                OPEN FREE FIRE
-            </a>
-
-            <a href="#player" class="action-btn secondary">
-                <i class="fa-solid fa-user"></i>
-                MY GAME PROFILE
-            </a>
-
-        </div>
-
-    </section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer class="container">
-
-    <div>
-        © 2026 <span>DARKALPHA10</span>
-    </div>
-
-    <div>
-        FREE FIRE GAMING PROFILE
-    </div>
-
-</footer>
-
-<!-- COPY UID -->
-
-<script>
-const copyButton = document.getElementById("copyUID");
-const playerUID = document.getElementById("playerUID");
-
-copyButton.addEventListener("click", async function () {
-
-    const uid = playerUID.textContent.trim();
-    const originalHTML = copyButton.innerHTML;
-
-    try {
-
-        if (navigator.clipboard && window.isSecureContext) {
-
-            await navigator.clipboard.writeText(uid);
-
-        } else {
-
-            const textarea = document.createElement("textarea");
-
-            textarea.value = uid;
-            textarea.style.position = "fixed";
-            textarea.style.opacity = "0";
-
-            document.body.appendChild(textarea);
-
-            textarea.select();
-
-            const copied = document.execCommand("copy");
-
-            textarea.remove();
-
-            if (!copied) {
-                throw new Error("Copy failed");
-            }
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="DarkAlpha10 Free Fire Gaming Profile">
+    <title>DarkAlpha10 | Game Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./media/favicon.svg?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --red: #ed252d;
+            --gold: #d9ae62;
+            --bg: #090909;
+            --panel: #141414;
+            --border: #292929;
+            --muted: #999;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background:
+                radial-gradient(ellipse at 10% 10%, #3b090922, transparent 40%),
+                radial-gradient(ellipse at 90% 90%, #5c3b1020, transparent 40%),
+                var(--bg);
+            color: white;
+            font-family: 'Inter', Arial, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        #emberCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+        a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+        button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+        .container { width: min(1120px, calc(100% - 50px)); margin: auto; position: relative; z-index: 2; }
+
+        /* HEADER - EXACT HOME NAVIGATION */
+        header {
+            border-bottom: 1px solid var(--border);
+            background: #090909ed;
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+        .scroll-line {
+            position: absolute; bottom: -1px; left: 0; height: 2px; width: 0%;
+            background: linear-gradient(90deg, var(--red), var(--gold));
+        }
+        .navbar { min-height: 85px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .logo { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 19px; letter-spacing: 1px; white-space: nowrap; }
+        .logo span { color: var(--red); }
+        .nav-links { display: flex; align-items: center; gap: 14px; }
+        .nav-links a {
+            display: flex; align-items: center; justify-content: center; gap: 11px;
+            color: #aaa; font-size: 12px; font-weight: 800; letter-spacing: 1.4px;
+            padding: 14px 18px; border: 1px solid transparent; border-radius: 10px; transition: .3s;
+        }
+        .nav-links a i { font-size: 17px; transition: .3s; }
+        .nav-links a:hover { color: white; background: #ed252d12; border-color: #ed252d55; }
+        .nav-links a:hover i { color: var(--red); transform: scale(1.12); }
+        .nav-links a.active {
+            color: white; background: linear-gradient(135deg, #ed252d24, #ed252d08);
+            border-color: #ed252d66; box-shadow: 0 0 20px #ed252d12;
+        }
+        .nav-links a.active i { color: var(--red); }
+        .nav-links a:active { transform: scale(.96); }
+
+        /* HERO */
+        .hero { text-align: center; padding: 60px 0 36px; }
+        .eyebrow { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 4px; margin-bottom: 16px; }
+        h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(34px, 5vw, 56px); line-height: 1.2; letter-spacing: -1px; }
+        h1 span { color: var(--red); text-shadow: 0 0 25px #ed252d44; }
+        .hero-description {
+            color: var(--muted); font-family: 'Cinzel', serif; font-size: 15px; line-height: 1.8;
+            max-width: 520px; margin: 18px auto 0; transition: opacity .4s ease, transform .4s ease;
+        }
+        .hero-description.fade { opacity: 0; transform: translateY(5px); }
+        .live-bar { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px;
+            border: 1px solid #353535; border-radius: 30px; font-size: 11px; color: #bbb; background: #111111aa;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+        /* STATIC ESPORTS PLAYER PASS CARD */
+        .player-section { max-width: 820px; margin: 0 auto; }
+        .player-pass {
+            background: linear-gradient(145deg, #181818, #0f0f0f);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px #000a;
+        }
+        .player-pass::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+        }
+        .pass-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .avatar-wrap {
+            width: 175px; height: 175px; margin: auto; padding: 5px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--red), #242424 50%, var(--gold));
+            box-shadow: 0 12px 35px #000; position: relative;
+        }
+        .avatar-wrap img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; background: #111; }
+        .pass-badge {
+            position: absolute; bottom: 5px; right: 5px; width: 36px; height: 36px;
+            border-radius: 50%; background: #121212; border: 2px solid var(--gold);
+            display: grid; place-items: center; color: var(--gold); font-size: 14px;
+        }
+        .pass-details { text-align: left; }
+        .pass-label {
+            font-size: 10px; font-weight: 800; letter-spacing: 2.5px; color: var(--red); margin-bottom: 8px;
+        }
+        .player-name {
+            font-family: 'Orbitron', sans-serif; font-size: clamp(22px, 3.8vw, 32px);
+            color: white; margin-bottom: 10px; display: inline-flex; align-items: center; gap: 10px;
+            cursor: pointer; transition: .25s; overflow-wrap: anywhere;
+        }
+        .player-name:hover { color: var(--gold); }
+        .player-name i { font-size: 14px; color: #777; }
+        .player-guild {
+            color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 2px;
+            margin-bottom: 20px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        }
+        .player-guild:hover { text-decoration: underline; }
+        .player-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .player-tag {
+            background: #1d1d1d; border: 1px solid #333; color: #ccc;
+            padding: 9px 14px; border-radius: 9px; font-size: 11px; font-weight: 700;
+        }
+        .player-tag i { color: var(--red); margin-right: 6px; }
+
+        /* UID & WEB LIKE BAR */
+        .uid-box {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;
+            margin-top: 24px; padding: 16px 20px; background: #101010; border: 1px solid var(--border); border-radius: 14px;
+        }
+        .uid-text { color: #ddd; font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 1px; }
+        .uid-text span { color: var(--gold); }
+        .copy-btn {
+            border: 1px solid #713030; background: #ed252d15; color: white; border-radius: 9px;
+            padding: 11px 16px; font-size: 10px; font-weight: 800; letter-spacing: 1px; transition: .3s;
+        }
+        .copy-btn i { color: var(--red); margin-right: 6px; }
+        .copy-btn:hover { background: #ed252d2a; border-color: var(--red); }
+
+        /* WEBSITE APPRECIATION LIKE CARD */
+        .web-like-box {
+            margin-top: 18px; padding: 20px 22px; border-radius: 16px;
+            background: linear-gradient(120deg, #1b1112, #111); border: 1px solid #4a2325;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .web-like-info h4 { font-family: 'Orbitron', sans-serif; font-size: 14px; color: white; margin-bottom: 5px; }
+        .web-like-info p { font-size: 12px; color: #999; }
+        .like-action-btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px;
+            border-radius: 12px; background: var(--red); color: white; font-weight: 800;
+            font-size: 12px; letter-spacing: 1px; transition: .3s; box-shadow: 0 6px 20px #ed252d33;
+        }
+        .like-action-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px #ed252d55; }
+        .like-action-btn.liked {
+            background: #1a2e22; border: 1px solid #2ea043; color: #3fb950; box-shadow: none; cursor: default; transform: none;
+        }
+        .like-count-badge {
+            background: #00000044; padding: 4px 10px; border-radius: 8px; font-family: 'Orbitron', sans-serif; font-size: 13px;
         }
 
-        copyButton.innerHTML =
-            '<i class="fa-solid fa-check"></i> COPIED';
+        /* GAME ACTIONS */
+        .game-actions {
+            margin-top: 38px; padding: 30px; border: 1px solid #4b3920; border-radius: 18px;
+            background: linear-gradient(110deg, #1c170f, #111); text-align: center;
+        }
+        .game-actions h3 { color: var(--gold); font-family: 'Orbitron', sans-serif; font-size: 20px; margin-bottom: 10px; }
+        .game-actions p { color: #999; font-size: 12px; line-height: 1.8; margin-bottom: 24px; }
+        .action-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .action-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 14px 21px; border-radius: 10px; font-size: 11px; font-weight: 800; letter-spacing: 1px; transition: .3s;
+        }
+        .action-btn.primary { background: var(--red); color: white; border: 1px solid var(--red); }
+        .action-btn.secondary { background: #d9ae6212; color: var(--gold); border: 1px solid #70552b; }
+        .action-btn:hover { transform: translateY(-3px); }
 
-        copyButton.style.borderColor = "#35a56b";
+        /* BOTTOM TOOLS & FOOTER & TOAST */
+        .bottom-tools {
+            margin-top: 40px; padding: 14px; border: 1px solid var(--border); border-radius: 16px;
+            background: #111111cc; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+        }
+        .tool-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 10px;
+            border: 1px solid var(--border); background: #161616; color: #bbb; font-size: 11px; font-weight: 700; transition: .3s;
+        }
+        .tool-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .tool-btn.sound-on { border-color: #ed252d66; color: var(--red); }
 
-    } catch (error) {
+        footer {
+            margin-top: auto; padding: 26px 0; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+            color: #777; font-size: 11px; letter-spacing: 1px;
+        }
+        footer span { color: var(--red); }
 
-        copyButton.innerHTML =
-            '<i class="fa-solid fa-xmark"></i> FAILED';
+        .toast {
+            position: fixed; bottom: 26px; left: 50%;
+            transform: translateX(-50%) translateY(220%);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            background: #141414f5; border: 1px solid var(--toast-color, var(--red));
+            color: white; padding: 14px 20px; border-radius: 14px; font-size: 13px; font-weight: 600;
+            display: flex; align-items: center; gap: 11px; z-index: 9999; overflow: hidden;
+            box-shadow: 0 15px 40px #000c; backdrop-filter: blur(12px);
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
+        .toast-bar {
+            position: absolute; bottom: 0; left: 0; height: 3px; width: 100%;
+            background: var(--toast-color, var(--red)); transform-origin: left;
+        }
+        .toast.show .toast-bar { animation: toastTimer 3.5s linear forwards; }
+        @keyframes toastTimer { to { transform: scaleX(0); } }
 
-    }
+        .modal { position: fixed; inset: 0; background: #000c; backdrop-filter: blur(8px); display: none; place-items: center; z-index: 500; padding: 20px; }
+        .modal.open { display: grid; }
+        .modal-card { background: #121212; border: 1px solid var(--border); border-radius: 18px; padding: 24px; width: min(380px, 100%); text-align: center; }
 
-    setTimeout(function () {
+        #ctxMenu {
+            position: fixed; display: none; background: #141414f5; border: 1px solid var(--border);
+            border-radius: 12px; padding: 6px; width: 205px; z-index: 800; backdrop-filter: blur(12px);
+        }
+        #ctxMenu button {
+            width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px;
+            font-size: 12px; display: flex; align-items: center; gap: 10px;
+        }
+        #ctxMenu button:hover { background: #ed252d20; color: var(--red); }
 
-        copyButton.innerHTML = originalHTML;
-        copyButton.style.borderColor = "";
+        @media (max-width: 720px) {
+            .pass-grid { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+            .pass-details { text-align: center; }
+            .player-tags { justify-content: center; }
+        }
+        @media (max-width: 520px) {
+            .container { width: calc(100% - 30px); }
+            .navbar { min-height: 76px; gap: 8px; }
+            .logo { font-size: 13px; letter-spacing: 0; }
+            .nav-links { gap: 5px; }
+            .nav-links a { gap: 6px; font-size: 9px; letter-spacing: 0; padding: 11px 9px; border-radius: 8px; }
+            .nav-links a i { font-size: 14px; }
+            .hero { padding: 42px 0 28px; }
+            .player-pass { padding: 22px 16px; }
+            .avatar-wrap { width: 145px; height: 145px; }
+            .uid-box, .web-like-box { justify-content: center; text-align: center; }
+            .action-buttons { flex-direction: column; }
+            .action-btn { width: 100%; }
+            footer { flex-direction: column; text-align: center; }
+        }
+        @media (max-width: 350px) {
+            .nav-links a { gap: 4px; font-size: 8px; padding: 9px 6px; }
+            .nav-links a i { font-size: 12px; }
+            .logo { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="emberCanvas"></canvas>
 
-    }, 1800);
+    <!-- HEADER -->
+    <header>
+        <div class="scroll-line" id="scrollLine"></div>
+        <div class="container navbar">
+            <a href="./index.html" class="logo">DARK<span>ALPHA10</span></a>
+            <nav class="nav-links">
+                <a href="./index.html"><i class="fa-solid fa-house"></i><span>HOME</span></a>
+                <a href="./game-profile.html" class="active"><i class="fa-solid fa-gamepad"></i><span>GAME PROFILE</span></a>
+            </nav>
+        </div>
+    </header>
 
-});
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="eyebrow">FREE FIRE PLAYER PROFILE</div>
+            <h1>DARK ALPHA<br><span>GAMING</span></h1>
+            <p class="hero-description" id="gameQuote">Legends never hide in the shadows — they own them.</p>
+            <div class="live-bar">
+                <div class="pill"><span class="dot"></span>MIDDLE EAST SERVER</div>
+                <div class="pill"><i class="fa-regular fa-clock" style="color:var(--gold)"></i>KABUL: <span id="kabulTime">--:--:--</span></div>
+            </div>
+        </section>
 
+        <!-- STATIC ESPORTS PLAYER PASS -->
+        <section class="player-section" id="player">
+            <div class="player-pass">
+                <div class="pass-grid">
+                    <div class="avatar-wrap">
+                        <img src="./media/gameprofile.png" alt="DarkAlpha10 Free Fire Profile">
+                        <div class="pass-badge" title="Verified Player"><i class="fa-solid fa-crown"></i></div>
+                    </div>
 
-   
-  if (!sessionStorage.getItem("notified")) {
-    fetch("https://workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ page: document.title })
-    }).then(() => {
-      sessionStorage.setItem("notified", "true");
-    });
-  }
+                    <div class="pass-details">
+                        <div class="pass-label">OFFICIAL PLAYER PASS</div>
+                        <div>
+                            <h2 class="player-name" id="copyName" title="Click to copy IGN">hAmEeD_aMiRi <i class="fa-regular fa-copy"></i></h2>
+                        </div>
+                        <div>
+                            <div class="player-guild" id="copyGuild" title="Click to copy Guild"><i class="fa-solid fa-shield-halved"></i> BAGHLAN_LION</div>
+                        </div>
+                        <div class="player-tags">
+                            <div class="player-tag"><i class="fa-solid fa-globe"></i>Middle East</div>
+                            <div class="player-tag"><i class="fa-solid fa-users"></i>Baghlan_Lion</div>
+                            <div class="player-tag"><i class="fa-solid fa-gamepad"></i>Free Fire</div>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- UID BOX -->
+                <div class="uid-box">
+                    <div class="uid-text">UID: <span id="playerUID">15779024115</span></div>
+                    <button class="copy-btn" id="copyUID" type="button"><i class="fa-regular fa-copy"></i>COPY UID</button>
+                </div>
+            </div>
 
-</script>
+            <!-- WEBSITE APPRECIATION LIKE CARD -->
+            <div class="web-like-box">
+                <div class="web-like-info">
+                    <h4><i class="fa-solid fa-heart" style="color:var(--red);margin-right:8px"></i>SUPPORT THIS PROFILE</h4>
+                    <p>Like this webpage once per device — saved globally for all visitors.</p>
+                </div>
+                <button class="like-action-btn" id="webLikeBtn" type="button">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                    <span id="likeBtnLabel">LIKE PROFILE</span>
+                    <span class="like-count-badge" id="webLikeCount">...</span>
+                </button>
+            </div>
 
+            <!-- GAME ACTIONS -->
+            <section class="game-actions">
+                <h3><i class="fa-solid fa-gamepad"></i> DARKALPHA10</h3>
+                <p>Free Fire Gaming Identity<br>Thanks for visiting my player profile.</p>
+                <div class="action-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.dts.freefireth" target="_blank" rel="noopener" class="action-btn primary">
+                        <i class="fa-solid fa-play"></i> OPEN FREE FIRE
+                    </a>
+                    <button type="button" class="action-btn secondary" id="copyInviteBtn">
+                        <i class="fa-solid fa-user-plus"></i> COPY SQUAD INVITE
+                    </button>
+                </div>
+            </section>
+        </section>
+
+        <!-- BOTTOM TOOLS -->
+        <div class="bottom-tools">
+            <button class="tool-btn" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> SHARE PAGE</button>
+            <button class="tool-btn" id="qrBtn"><i class="fa-solid fa-qrcode"></i> GAME QR</button>
+            <button class="tool-btn sound-on" id="soundBtn"><i class="fa-solid fa-volume-high"></i> SOUND: ON</button>
+        </div>
+    </main>
+
+    <footer class="container">
+        <div>© 2026 <span>DARKALPHA10</span></div>
+        <div>VIEW TIME: <span id="viewTimer">0s</span></div>
+        <div>FREE FIRE GAMING PROFILE</div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-info" id="toastIcon"></i>
+        <span id="toastMsg">Notification</span>
+        <div class="toast-bar" id="toastBar"></div>
+    </div>
+
+    <!-- QR MODAL -->
+    <div class="modal" id="qrModal">
+        <div class="modal-card">
+            <h3 style="font-family:Orbitron;color:var(--gold);margin-bottom:14px">SCAN GAME PROFILE</h3>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://darkalpha10.github.io/game-profile.html&color=ed252d&bgcolor=121212" alt="Game QR" style="border-radius:12px;border:1px solid var(--border);padding:8px">
+            <p style="color:#888;font-size:11px;margin-top:12px">darkalpha10.github.io/game-profile.html</p>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONTEXT MENU -->
+    <div id="ctxMenu">
+        <button id="ctxUid"><i class="fa-solid fa-copy"></i> Copy Player UID</button>
+        <button id="ctxInvite"><i class="fa-solid fa-user-plus"></i> Copy Squad Invite</button>
+        <button id="ctxHome"><i class="fa-solid fa-house"></i> Back to Home</button>
+    </div>
+
+    <script>
+        // 1. UI Sound (Default ON) + Haptic Feedback
+        let soundOn = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq = 540, dur = 0.04) {
+            if (!soundOn) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + dur);
+        }
+        function buzz(ms = 12) { if (navigator.vibrate) navigator.vibrate(ms); }
+
+        document.getElementById('soundBtn').onclick = function() {
+            soundOn = !soundOn;
+            this.classList.toggle('sound-on', soundOn);
+            this.innerHTML = soundOn ? '<i class="fa-solid fa-volume-high"></i> SOUND: ON' : '<i class="fa-solid fa-volume-xmark"></i> SOUND: OFF';
+            if (soundOn) playTone(680, 0.06);
+            showToast(soundOn ? "UI Sound Effects Enabled" : "UI Sound Effects Muted", soundOn ? "#ed252d" : "#888", soundOn ? "fa-volume-high" : "fa-volume-xmark");
+        };
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => playTone(480, 0.025));
+            el.addEventListener('click', () => { playTone(620, 0.04); buzz(10); });
+        });
+
+        // 2. Toast Notification
+        let toastTimer;
+        function showToast(msg, color = '#ed252d', icon = 'fa-circle-info') {
+            const t = document.getElementById('toast');
+            const bar = document.getElementById('toastBar');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').className = 'fa-solid ' + icon;
+            t.style.setProperty('--toast-color', color);
+            document.getElementById('toastIcon').style.color = color;
+            bar.style.animation = 'none'; bar.offsetHeight; bar.style.animation = '';
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        // 3. Copy Actions (UID, IGN, Guild, Squad Invite, Share)
+        document.getElementById('copyUID').onclick = () => {
+            navigator.clipboard.writeText("15779024115");
+            showToast("UID (15779024115) copied to clipboard!", "#d9ae62", "fa-check");
+        };
+        document.getElementById('copyName').onclick = () => {
+            navigator.clipboard.writeText("hAmEeD_aMiRi");
+            showToast("IGN (hAmEeD_aMiRi) copied!", "#ed252d", "fa-check");
+        };
+        document.getElementById('copyGuild').onclick = () => {
+            navigator.clipboard.writeText("BAGHLAN_LION");
+            showToast("Guild (BAGHLAN_LION) copied!", "#d9ae62", "fa-shield-halved");
+        };
+        function copyInvite() {
+            const txt = "Free Fire Player: hAmEeD_aMiRi | UID: 15779024115 | Guild: BAGHLAN_LION | Server: Middle East";
+            navigator.clipboard.writeText(txt);
+            showToast("Squad invite details copied!", "#d9ae62", "fa-user-plus");
+        }
+        document.getElementById('copyInviteBtn').onclick = copyInvite;
+        document.getElementById('shareBtn').onclick = () => {
+            navigator.clipboard.writeText("https://darkalpha10.github.io/game-profile.html");
+            showToast("Game profile URL copied!", "#ed252d", "fa-link");
+        };
+
+        // 4. Global Website Likes + Auto-Read ./data.json + One-Time Device Lock
+        const COUNTER_NS = "darkalpha10_github_io_web";
+        const COUNTER_KEY = "game_profile_likes_v1";
+        const DEVICE_LOCK_KEY = "da10_web_liked_device_v1";
+        const likeBtn = document.getElementById('webLikeBtn');
+        const likeCountEl = document.getElementById('webLikeCount');
+        const likeLabelEl = document.getElementById('likeBtnLabel');
+
+        function getDeviceName() {
+            const ua = navigator.userAgent;
+            if (/Android/i.test(ua)) return "Android Device";
+            if (/iPhone|iPad|iPod/i.test(ua)) return "iOS Device";
+            if (/Windows/i.test(ua)) return "Windows PC";
+            if (/Mac/i.test(ua)) return "Mac Device";
+            return "Web Browser";
+        }
+
+        async function initWebsiteLikes() {
+            let baseFromJson = 0;
+            try {
+                const res = await fetch('./data.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (typeof data.likes === 'number') baseFromJson = data.likes;
+                }
+            } catch (e) {}
+
+            try {
+                const apiRes = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/${COUNTER_KEY}/`);
+                if (apiRes.ok) {
+                    const apiData = await apiRes.json();
+                    likeCountEl.textContent = (apiData.count || 0) + baseFromJson;
+                } else {
+                    likeCountEl.textContent = baseFromJson;
+                }
+            } catch (e) {
+                likeCountEl.textContent = baseFromJson;
+            }
+
+            if (localStorage.getItem(DEVICE_LOCK_KEY)) {
+                likeBtn.classList.add('liked');
+                likeLabelEl.textContent = "LIKED ✓";
+            }
+        }
+
+        likeBtn.onclick = async () => {
+            if (localStorage.getItem(DEVICE_LOCK_KEY)) {
+                showToast("You already liked this profile from this device!", "#d9ae62", "fa-circle-check");
+                return;
+            }
+            const deviceInfo = {
+                device: getDeviceName(),
+                platform: navigator.platform || "Unknown",
+                likedAt: new Date().toISOString()
+            };
+            localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify(deviceInfo));
+            likeBtn.classList.add('liked');
+            likeLabelEl.textContent = "LIKED ✓";
+
+            let current = parseInt(likeCountEl.textContent) || 0;
+            likeCountEl.textContent = current + 1;
+            showToast(`Thanks! Liked from ${deviceInfo.device}`, "#3fb950", "fa-heart");
+
+            try {
+                await fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/${COUNTER_KEY}/up`);
+            } catch (e) {}
+        };
+        initWebsiteLikes();
+
+        // 5. Rotating Gaming Quotes (Cinzel)
+        const quotes = [
+            "Legends never hide in the shadows — they own them.",
+            "Precision over panic. One shot, one statement.",
+            "Built for the clutch. Respect earned in every zone.",
+            "Silent strategy, unstoppable execution.",
+            "Not just playing the game — setting the standard."
+        ];
+        let qIdx = 0;
+        const qEl = document.getElementById('gameQuote');
+        setInterval(() => {
+            qEl.classList.add('fade');
+            setTimeout(() => {
+                qIdx = (qIdx + 1) % quotes.length;
+                qEl.textContent = quotes[qIdx];
+                qEl.classList.remove('fade');
+            }, 400);
+        }, 10000);
+
+        // 6. Kabul Live Clock & View Timer & Scroll Line
+        setInterval(() => {
+            document.getElementById('kabulTime').textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Kabul', hour12: true });
+        }, 1000);
+        let sec = 0;
+        setInterval(() => { sec++; document.getElementById('viewTimer').textContent = sec + 's'; }, 1000);
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const max = h.scrollHeight - h.clientHeight;
+            document.getElementById('scrollLine').style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+        });
+
+        // 7. QR Modal, Shortcuts & Context Menu
+        const qrModal = document.getElementById('qrModal');
+        document.getElementById('qrBtn').onclick = () => qrModal.classList.add('open');
+        qrModal.onclick = e => { if (e.target === qrModal) qrModal.classList.remove('open'); };
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') qrModal.classList.remove('open');
+            if (e.key.toLowerCase() === 'u') { navigator.clipboard.writeText("15779024115"); showToast("UID Copied!", "#d9ae62", "fa-check"); }
+            if (e.key.toLowerCase() === 'h') location.href = './index.html';
+        });
+
+        const ctx = document.getElementById('ctxMenu');
+        document.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            ctx.style.display = 'block';
+            ctx.style.left = Math.min(e.clientX, window.innerWidth - 215) + 'px';
+            ctx.style.top = Math.min(e.clientY, window.innerHeight - 130) + 'px';
+        });
+        document.addEventListener('click', () => ctx.style.display = 'none');
+        document.getElementById('ctxUid').onclick = () => { navigator.clipboard.writeText("15779024115"); showToast("UID Copied!", "#d9ae62", "fa-check"); };
+        document.getElementById('ctxInvite').onclick = copyInvite;
+        document.getElementById('ctxHome').onclick = () => location.href = './index.html';
+
+        // 8. Ambient Ember Particles
+        const cvs = document.getElementById('emberCanvas'), c = cvs.getContext('2d');
+        let w, h, pts = [];
+        function resize() { w = cvs.width = innerWidth; h = cvs.height = innerHeight; }
+        resize(); window.onresize = resize;
+        for (let i = 0; i < 28; i++) pts.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.8+0.5, vy: -(Math.random()*0.35+0.15), col: i%2 ? '#ed252d55' : '#d9ae6244' });
+        (function anim() {
+            c.clearRect(0,0,w,h);
+            pts.forEach(p => {
+                p.y += p.vy; if (p.y < 0) p.y = h;
+                c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI*2); c.fillStyle = p.col; c.fill();
+            });
+            requestAnimationFrame(anim);
+        })();
+    </script>
 </body>
 </html>
