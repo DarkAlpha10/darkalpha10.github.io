@@ -284,7 +284,83 @@
             background: #080808;
         }
 
-        /* SCROLL REVEAL */
+        /* SEASONAL PROFILE FRAME + TYPOGRAPHY */
+        .art-frame {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .art-frame::after {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border-radius: 14px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .45s ease, box-shadow .45s ease;
+        }
+
+        :root[data-season="spring"] .art-frame {
+            background: linear-gradient(135deg, #f1b9ce, #597a55 48%, #e9d8a0);
+            box-shadow: 0 20px 60px #000, 0 0 25px #e8b4c655;
+        }
+        :root[data-season="spring"] .hero-content,
+        :root[data-season="spring"] .hero-content h1 {
+            text-shadow: 0 0 16px #e7a9c555;
+        }
+
+        :root[data-season="summer"] .art-frame {
+            background: linear-gradient(135deg, #fff0a6, #d88736 48%, #6c3c20);
+            box-shadow: 0 20px 60px #000, 0 0 28px #f4b84b55;
+        }
+        :root[data-season="summer"] .hero-content h1 {
+            color: #ffe4a0;
+            text-shadow: 0 0 18px #ffb84d88;
+        }
+
+        :root[data-season="autumn"] .art-frame {
+            background: linear-gradient(135deg, #e7a15c, #783d28 50%, #d7bd83);
+            box-shadow: 0 20px 60px #000, 0 0 28px #c76c3f55;
+        }
+        :root[data-season="autumn"] .hero-content h1 {
+            color: #e9b77c;
+            text-shadow: 0 0 16px #c66a3d77;
+        }
+
+        :root[data-season="winter"] .art-frame {
+            background: linear-gradient(135deg, #f4fcff 0%, #9fcde5 18%, #426b89 48%, #d9f2ff 72%, #6c9dbb 100%);
+            border: 1px solid #d9f4ff;
+            box-shadow: 0 20px 60px #000, 0 0 24px #9edfff88, inset 0 0 18px #ffffff99;
+        }
+        :root[data-season="winter"] .art-frame::after {
+            opacity: .9;
+            background:
+                linear-gradient(135deg, #eafaff18, transparent 35%, #bceaff22 70%, #ffffff20),
+                repeating-linear-gradient(112deg, transparent 0 42px, #e7f8ff12 43px 45px, transparent 46px 88px);
+            box-shadow: inset 0 0 18px #e7f8ff88;
+        }
+        :root[data-season="winter"] .art-frame img {
+            border: 1px solid #d9f4ff;
+            box-shadow: inset 0 0 24px #dff7ff55;
+        }
+        :root[data-season="winter"] .hero-content,
+        :root[data-season="winter"] .hero-content h1,
+        :root[data-season="winter"] .hero-content .description,
+        :root[data-season="winter"] .hero-content .eyebrow,
+        :root[data-season="winter"] .hero-content .bio-box,
+        :root[data-season="winter"] .hero-content .status-row {
+            color: #e6f6ff;
+            text-shadow: 0 0 7px #9edfff99, 0 0 18px #c8efff66;
+        }
+        :root[data-season="winter"] .hero-content h1 {
+            background: linear-gradient(180deg, #ffffff, #b8e5fb 55%, #78b5d8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 9px #a8ddff99);
+        }
+
+                /* SCROLL REVEAL */
         .reveal {
             opacity: 0;
             transform: translateY(22px);
@@ -914,67 +990,67 @@
 
         /* SEASONAL COLOR PALETTES */
         :root[data-season="spring"] {
-            --red: #d66b91;
-            --gold: #8bbf79;
-            --bg: #10130f;
-            --panel: #192019;
-            --border: #354638;
-            --muted: #a8b6a4;
+            --red: #d98eaa;
+            --gold: #a8c98a;
+            --bg: #101610;
+            --panel: #19241b;
+            --border: #354b39;
+            --muted: #b0c0ae;
         }
 
         :root[data-season="summer"] {
-            --red: #f07832;
-            --gold: #e8c15b;
-            --bg: #15100b;
-            --panel: #21180f;
-            --border: #49331d;
-            --muted: #c0aa8d;
+            --red: #e58a42;
+            --gold: #e8c66d;
+            --bg: #17130c;
+            --panel: #241d12;
+            --border: #514027;
+            --muted: #c7b895;
         }
 
         :root[data-season="autumn"] {
-            --red: #bd542d;
-            --gold: #c58b45;
-            --bg: #120d0a;
-            --panel: #1d1510;
-            --border: #493124;
-            --muted: #b9a18d;
+            --red: #c66a3d;
+            --gold: #d3a15a;
+            --bg: #15100d;
+            --panel: #211812;
+            --border: #503829;
+            --muted: #c0a995;
         }
 
         :root[data-season="winter"] {
-            --red: #6da8d8;
-            --gold: #b8d2e6;
-            --bg: #090f16;
-            --panel: #111c27;
-            --border: #293b4d;
-            --muted: #9eafbf;
+            --red: #83b8d8;
+            --gold: #c0d9e8;
+            --bg: #0b121b;
+            --panel: #141f2b;
+            --border: #304455;
+            --muted: #a9bdcc;
         }
 
         :root[data-season="spring"] body {
             background:
-                radial-gradient(ellipse at 10% 10%, #d66b9120, transparent 42%),
-                radial-gradient(ellipse at 90% 90%, #8bbf7920, transparent 42%),
-                var(--bg);
+                radial-gradient(ellipse at 12% 8%, #b9d9a51c, transparent 38%),
+                radial-gradient(ellipse at 88% 78%, #d98eaa18, transparent 42%),
+                linear-gradient(145deg, #101610, #111a15 55%, #0d1410);
         }
 
         :root[data-season="summer"] body {
             background:
-                radial-gradient(ellipse at 10% 10%, #f0783220, transparent 42%),
-                radial-gradient(ellipse at 90% 90%, #e8c15b20, transparent 42%),
-                var(--bg);
+                radial-gradient(ellipse at 78% 8%, #e9bd5b25, transparent 35%),
+                radial-gradient(ellipse at 8% 85%, #d9783218, transparent 42%),
+                linear-gradient(145deg, #17130c, #1c170e 55%, #120f0a);
         }
 
         :root[data-season="autumn"] body {
             background:
-                radial-gradient(ellipse at 10% 10%, #bd542d22, transparent 42%),
-                radial-gradient(ellipse at 90% 90%, #c58b4520, transparent 42%),
-                var(--bg);
+                radial-gradient(ellipse at 12% 12%, #b95d3024, transparent 38%),
+                radial-gradient(ellipse at 88% 85%, #d3a15a1b, transparent 42%),
+                linear-gradient(145deg, #15100d, #1b130f 55%, #100c09);
         }
 
         :root[data-season="winter"] body {
             background:
-                radial-gradient(ellipse at 10% 10%, #6da8d822, transparent 42%),
-                radial-gradient(ellipse at 90% 90%, #b8d2e618, transparent 42%),
-                var(--bg);
+                radial-gradient(ellipse at 15% 8%, #80b9dc1b, transparent 40%),
+                radial-gradient(ellipse at 90% 88%, #d8e8f012, transparent 42%),
+                linear-gradient(145deg, #0b121b, #101c29 55%, #090f17);
         }
 
         /* SEASONAL PARTICLES */
@@ -998,46 +1074,125 @@
         }
 
         :root[data-season="spring"] .season-particle {
-            color: #f3a8c2;
-            text-shadow: 0 0 12px #f3a8c255;
+            color: #efb5c9;
+            text-shadow: 0 1px 8px #efb5c988;
+            filter: drop-shadow(0 2px 3px #0005);
         }
 
         :root[data-season="summer"] .season-particle {
             width: var(--particle-size);
             height: var(--particle-size);
             border-radius: 50%;
-            background: radial-gradient(circle, #ffe9a8, #f5a74255 55%, transparent 75%);
-            box-shadow: 0 0 18px #ffc45b88;
+            background: radial-gradient(circle, #fff2bf 0%, #ffd36a99 35%, #f5a74222 70%, transparent 78%);
+            box-shadow: 0 0 22px #ffc45b66;
         }
 
         :root[data-season="autumn"] .season-particle {
             color: #d98b42;
-            text-shadow: 0 0 12px #d98b4255;
+            text-shadow: 0 2px 5px #7d351c99;
+            filter: drop-shadow(0 2px 2px #0008);
         }
 
         :root[data-season="winter"] .season-particle {
-            color: #d9edff;
-            text-shadow: 0 0 12px #b8dfff99;
+            color: #e2f2ff;
+            text-shadow: 0 0 10px #b8dfffcc;
+            filter: drop-shadow(0 1px 3px #d8efff66);
         }
 
         @keyframes seasonalFall {
             0% {
-                transform: translate3d(0, -8vh, 0) rotate(0deg);
+                transform: translate3d(0, -8vh, 0) rotate(0deg) scale(.85);
                 opacity: 0;
             }
-
-            10% {
-                opacity: var(--particle-opacity, .75);
-            }
-
-            85% {
-                opacity: var(--particle-opacity, .75);
-            }
-
+            12% { opacity: var(--particle-opacity, .75); }
+            50% { transform: translate3d(calc(var(--particle-drift) * .45), 52vh, 0) rotate(calc(var(--particle-rotation) * .45)) scale(1); }
+            88% { opacity: var(--particle-opacity, .75); }
             100% {
-                transform: translate3d(var(--particle-drift), 110vh, 0) rotate(var(--particle-rotation));
+                transform: translate3d(var(--particle-drift), 110vh, 0) rotate(var(--particle-rotation)) scale(.9);
                 opacity: 0;
             }
+        }
+
+
+
+        /* SEASON SWITCH IMPACTS */
+        #seasonBtn {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            transform-origin: center;
+        }
+
+        .season-impact {
+            position: relative !important;
+            isolation: isolate;
+            animation: seasonButtonImpact .72s cubic-bezier(.2,.85,.25,1);
+        }
+
+        .season-impact::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+            animation: seasonImpactFlash .72s ease-out;
+        }
+
+        .season-impact.impact-winter::after {
+            background:
+                linear-gradient(28deg, transparent 47.8%, #e8f8ff 48.2%, #e8f8ff 48.7%, transparent 49.1%),
+                linear-gradient(112deg, transparent 48.5%, #d8f2ff 48.9%, #d8f2ff 49.4%, transparent 49.8%),
+                linear-gradient(164deg, transparent 48.8%, #ffffff 49.2%, #ffffff 49.7%, transparent 50.1%),
+                radial-gradient(circle at 50% 50%, #dff6ff88, transparent 68%);
+        }
+
+        .season-impact.impact-spring::after {
+            background: radial-gradient(circle at 50% 50%, #ffd6e688, transparent 70%);
+            box-shadow: inset 0 0 18px #f6b9d866;
+        }
+
+        .season-impact.impact-summer::after {
+            background: radial-gradient(circle at 50% 50%, #fff0a899, transparent 72%);
+            box-shadow: inset 0 0 22px #ffb34788;
+        }
+
+        .season-impact.impact-autumn::after {
+            background: radial-gradient(circle at 50% 50%, #e58a4266, transparent 72%);
+            box-shadow: inset 0 0 18px #d36b3588;
+        }
+
+        @keyframes seasonButtonImpact {
+            0% { transform: scale(1); }
+            18% { transform: scale(.94) rotate(-1.8deg); }
+            38% { transform: scale(1.045) rotate(1.4deg); }
+            58% { transform: scale(.985) rotate(-.5deg); }
+            78% { transform: scale(1.012); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes seasonImpactFlash {
+            0% { opacity: 0; transform: scale(.65); }
+            18% { opacity: .95; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.12); }
+        }
+
+        .season-burst {
+            position: fixed;
+            z-index: 30;
+            pointer-events: none;
+            left: var(--burst-x);
+            top: var(--burst-y);
+            color: var(--burst-color);
+            font-size: var(--burst-size);
+            text-shadow: 0 0 10px currentColor;
+            animation: seasonBurstFly var(--burst-duration) cubic-bezier(.12,.72,.24,1) forwards;
+        }
+
+        @keyframes seasonBurstFly {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(0deg); }
+            12% { opacity: 1; }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--burst-dx)), calc(-50% + var(--burst-dy))) scale(.15) rotate(var(--burst-rotate)); }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1229,9 +1384,9 @@
                     <i class="fa-solid fa-keyboard"></i> SHORTCUTS
                 </button>
 
-                <button class="tool-pill" id="seasonBtn" title="Change seasonal theme">
+                <button class="tool-pill" id="seasonBtn" title="Cycle Winter, Spring, Summer and Fall themes">
                     <i class="fa-solid fa-leaf"></i>
-                    <span id="seasonLabel">SEASON: AUTO</span>
+                    <span id="seasonLabel">WINTER</span>
                 </button>
             </div>
         </section>
@@ -1314,21 +1469,20 @@
         /* SEASON CONTROLLER */
 
         const seasonNames = {
-            auto: 'AUTO',
             spring: 'SPRING',
             summer: 'SUMMER',
-            autumn: 'AUTUMN',
+            autumn: 'FALL',
             winter: 'WINTER'
         };
 
-        const seasonOrder = ['auto', 'spring', 'summer', 'autumn', 'winter'];
-        const seasonStorageKey = 'darkalpha10_season_preference_v1';
+        // The control cycles only through the four named seasons.
+        const seasonOrder = ['winter', 'spring', 'summer', 'autumn'];
 
         const seasonButton = document.getElementById('seasonBtn');
         const seasonLabel = document.getElementById('seasonLabel');
         const seasonParticles = document.getElementById('seasonParticles');
 
-        let selectedSeason = 'auto';
+        let selectedSeason = getAutomaticSeason();
         let seasonParticleTimer = null;
 
         function getAutomaticSeason() {
@@ -1347,9 +1501,7 @@
         }
 
         function getActiveSeason() {
-            return selectedSeason === 'auto'
-                ? getAutomaticSeason()
-                : selectedSeason;
+            return selectedSeason;
         }
 
         function createSeasonParticle(season) {
@@ -1357,12 +1509,18 @@
             particle.className = 'season-particle';
 
             const left = Math.random() * 100;
-            const duration = 9 + Math.random() * 13;
-            const delay = Math.random() * -20;
-            const size = 8 + Math.random() * 15;
-            const drift = `${Math.round(Math.random() * 180 - 90)}px`;
-            const rotation = `${Math.round(Math.random() * 720 - 360)}deg`;
-            const opacity = 0.35 + Math.random() * 0.5;
+            const duration = season === 'summer'
+                ? 7 + Math.random() * 8
+                : 11 + Math.random() * 15;
+            const delay = Math.random() * -24;
+            const size = season === 'winter'
+                ? 3 + Math.random() * 7
+                : 9 + Math.random() * 14;
+            const drift = `${Math.round(Math.random() * 240 - 120)}px`;
+            const rotation = `${Math.round(Math.random() * 540 - 270)}deg`;
+            const opacity = season === 'winter'
+                ? 0.25 + Math.random() * 0.55
+                : 0.3 + Math.random() * 0.45;
 
             particle.style.setProperty('--particle-left', `${left}%`);
             particle.style.setProperty('--particle-duration', `${duration}s`);
@@ -1373,15 +1531,15 @@
             particle.style.setProperty('--particle-opacity', opacity);
 
             if (season === 'spring') {
-                particle.textContent = ['✿', '❀', '✾', '🌸'][Math.floor(Math.random() * 4)];
+                particle.textContent = ['✿', '❀', '✾', '❁'][Math.floor(Math.random() * 4)];
                 particle.style.fontSize = `${size + 5}px`;
             } else if (season === 'summer') {
                 particle.textContent = '';
             } else if (season === 'autumn') {
-                particle.textContent = ['🍂', '🍁', '❧'][Math.floor(Math.random() * 3)];
+                particle.textContent = ['🍂', '🍁', '🍃'][Math.floor(Math.random() * 3)];
                 particle.style.fontSize = `${size + 7}px`;
             } else if (season === 'winter') {
-                particle.textContent = ['❄', '❅', '❆', '·'][Math.floor(Math.random() * 4)];
+                particle.textContent = ['❄', '❅', '❆', '·', '•'][Math.floor(Math.random() * 5)];
                 particle.style.fontSize = `${size + 4}px`;
             }
 
@@ -1422,10 +1580,9 @@
 
             document.documentElement.dataset.season = activeSeason;
 
-            seasonLabel.textContent = `SEASON: ${seasonNames[selectedSeason]}`;
+            seasonLabel.textContent = seasonNames[activeSeason];
 
             const icons = {
-                auto: 'fa-calendar-days',
                 spring: 'fa-seedling',
                 summer: 'fa-sun',
                 autumn: 'fa-leaf',
@@ -1437,38 +1594,26 @@
             renderSeasonParticles();
         }
 
-        function loadSeasonPreference() {
-            try {
-                const saved = localStorage.getItem(seasonStorageKey);
-
-                if (seasonOrder.includes(saved)) {
-                    selectedSeason = saved;
-                }
-            } catch (_) {
-                selectedSeason = 'auto';
-            }
-
+        function initializeSeason() {
+            // Detect Kabul's current season on each page load; never persist it.
+            selectedSeason = getAutomaticSeason();
             applySeason();
         }
 
-        seasonButton.addEventListener('click', () => {
+        seasonButton.addEventListener('click', async () => {
             const currentIndex = seasonOrder.indexOf(selectedSeason);
             selectedSeason = seasonOrder[(currentIndex + 1) % seasonOrder.length];
-
-            try {
-                localStorage.setItem(seasonStorageKey, selectedSeason);
-            } catch (_) {}
 
             applySeason();
 
             showToast(
                 `Season changed to ${seasonNames[selectedSeason]}`,
                 '#d9ae62',
-                'fa-leaf'
+                selectedSeason === 'winter' ? 'fa-snowflake' : 'fa-leaf'
             );
         });
 
-        loadSeasonPreference();
+        initializeSeason();
 
         /* UI SOUND ENGINE */
 
@@ -1476,32 +1621,143 @@
         let actionCount = 0;
 
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const audioCtx = AudioCtx ? new AudioCtx() : null;
+        let audioCtx = null;
 
-        function playTone(freq = 540, dur = 0.045, type = 'sine') {
-            if (!soundOn || !audioCtx) return;
-
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
+        // Create and resume audio only after a real user gesture. This avoids
+        // browsers suspending a context created during page loading.
+        async function ensureAudioReady() {
+            if (!soundOn || !AudioCtx) return false;
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state !== 'running') await audioCtx.resume();
+                return audioCtx.state === 'running';
+            } catch (error) {
+                console.warn('Season audio could not start:', error);
+                return false;
             }
+        }
 
+        function scheduleTone(freq, dur, type = 'sine', at = audioCtx.currentTime, volume = 0.055) {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-
             osc.type = type;
-            osc.frequency.value = freq;
-
-            gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(
-                0.0001,
-                audioCtx.currentTime + dur
-            );
-
+            osc.frequency.setValueAtTime(freq, at);
+            gain.gain.setValueAtTime(volume, at);
+            gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
+            osc.start(at);
+            osc.stop(at + dur);
+        }
 
-            osc.start();
-            osc.stop(audioCtx.currentTime + dur);
+        function scheduleNoise(duration, volume, filterFrequency, type, at = audioCtx.currentTime) {
+            const length = Math.max(1, Math.floor(audioCtx.sampleRate * duration));
+            const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+                const fade = 1 - i / length;
+                data[i] = (Math.random() * 2 - 1) * fade * fade;
+            }
+            const source = audioCtx.createBufferSource();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+            source.buffer = buffer;
+            filter.type = type;
+            filter.frequency.setValueAtTime(filterFrequency, at);
+            gain.gain.setValueAtTime(volume, at);
+            gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+            source.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            source.start(at);
+            source.stop(at + duration);
+        }
+
+        function playTone(freq = 540, dur = 0.045, type = 'sine') {
+            if (!soundOn || !AudioCtx) return;
+            ensureAudioReady().then(ready => {
+                if (ready) scheduleTone(freq, dur, type);
+            });
+        }
+
+        async function playSeasonSound(season) {
+            const ready = await ensureAudioReady();
+            if (!ready) {
+                showToast('Enable sound or check browser audio permissions', '#999999', 'fa-volume-xmark');
+                return;
+            }
+
+            const t = audioCtx.currentTime + 0.015;
+            if (season === 'winter') {
+                // Crisp ice snap, several tiny fractures, then a cold glassy ring.
+                scheduleNoise(0.10, 0.22, 5200, 'highpass', t);
+                scheduleNoise(0.22, 0.09, 1500, 'bandpass', t + 0.035);
+                scheduleTone(1480, 0.055, 'triangle', t, 0.09);
+                scheduleTone(920, 0.13, 'sine', t + 0.07, 0.065);
+                scheduleTone(430, 0.22, 'sine', t + 0.15, 0.045);
+            } else if (season === 'spring') {
+                scheduleTone(660, 0.12, 'sine', t, 0.06);
+                scheduleTone(880, 0.15, 'sine', t + 0.10, 0.06);
+                scheduleTone(1175, 0.20, 'triangle', t + 0.20, 0.05);
+                scheduleNoise(0.12, 0.025, 3000, 'highpass', t + 0.02);
+            } else if (season === 'summer') {
+                scheduleTone(392, 0.16, 'triangle', t, 0.07);
+                scheduleTone(587, 0.18, 'sine', t + 0.11, 0.06);
+                scheduleTone(784, 0.24, 'sine', t + 0.22, 0.055);
+                scheduleNoise(0.28, 0.035, 1000, 'lowpass', t + 0.03);
+            } else if (season === 'autumn') {
+                // Dry leaf rustle with a soft wooden, descending note.
+                scheduleNoise(0.32, 0.14, 1700, 'bandpass', t);
+                scheduleNoise(0.20, 0.07, 3400, 'highpass', t + 0.10);
+                scheduleTone(330, 0.19, 'triangle', t + 0.02, 0.055);
+                scheduleTone(247, 0.23, 'sine', t + 0.15, 0.045);
+            }
+        }
+
+        function playSeasonImpact(season, target = seasonButton) {
+            if (!target || !target.isConnected) return;
+
+            target.classList.remove('season-impact', 'impact-spring', 'impact-summer', 'impact-autumn', 'impact-winter');
+            void target.offsetWidth;
+            target.classList.add('season-impact', `impact-${season}`);
+            window.setTimeout(() => {
+                target.classList.remove('season-impact', `impact-${season}`);
+            }, 780);
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const symbols = {
+                spring: ['✿', '❀', '✧', '·'],
+                summer: ['✦', '☀', '·', '✧'],
+                autumn: ['🍂', '🍁', '🍃'],
+                winter: ['❄', '❅', '✧', '✦']
+            }[season] || ['✧'];
+            const colors = {
+                spring: '#f2b8cf', summer: '#ffd36b',
+                autumn: '#d98b42', winter: '#dff5ff'
+            };
+            const rect = target.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const count = season === 'winter' ? 16 : 11;
+
+            for (let i = 0; i < count; i++) {
+                const shard = document.createElement('span');
+                shard.className = 'season-burst';
+                shard.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const angle = (Math.PI * 2 * i / count) + Math.random() * 0.35;
+                const distance = 28 + Math.random() * 68;
+                shard.style.setProperty('--burst-x', `${originX}px`);
+                shard.style.setProperty('--burst-y', `${originY}px`);
+                shard.style.setProperty('--burst-dx', `${Math.cos(angle) * distance}px`);
+                shard.style.setProperty('--burst-dy', `${Math.sin(angle) * distance}px`);
+                shard.style.setProperty('--burst-rotate', `${Math.random() * 300 - 150}deg`);
+                shard.style.setProperty('--burst-duration', `${520 + Math.random() * 380}ms`);
+                shard.style.setProperty('--burst-size', `${10 + Math.random() * 12}px`);
+                shard.style.setProperty('--burst-color', colors[season]);
+                document.body.appendChild(shard);
+                window.setTimeout(() => shard.remove(), 1000);
+            }
         }
 
         function triggerFeedback(freq = 600, vib = 15) {
@@ -1516,9 +1772,25 @@
             }
         }
 
+        // Apply the effect of the season that was active at the instant of the click.
+        // Capture phase is intentional: the season switch button changes the theme
+        // in its own handler, so this must read the previous/current theme first.
+        document.addEventListener('click', event => {
+            const target = event.target.closest(
+                'button, a, [role="button"], .social, .art-frame, input[type="button"], input[type="submit"], select, summary'
+            );
+            if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
+
+            const seasonAtClick = getActiveSeason();
+            playSeasonImpact(seasonAtClick, target);
+            playSeasonSound(seasonAtClick);
+        }, true);
+
         document.querySelectorAll('a, button').forEach(el => {
             el.addEventListener('mouseenter', () => playTone(460, 0.025));
-            el.addEventListener('click', () => triggerFeedback(620, 12));
+            el.addEventListener('click', () => {
+                if (el !== seasonButton) triggerFeedback(620, 12);
+            });
         });
 
         /* CLIPBOARD */
@@ -1599,7 +1871,9 @@
                 soundOn ? 'SOUND: ON' : 'SOUND: OFF';
 
             if (soundOn) {
-                playTone(720, 0.08, 'triangle');
+                ensureAudioReady().then(ready => {
+                    if (ready) scheduleTone(720, 0.08, 'triangle');
+                });
 
                 showToast(
                     'UI Sound Effects Enabled',
