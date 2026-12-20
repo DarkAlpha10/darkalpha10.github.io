@@ -31,9 +31,11 @@
     </div>
 
     <script>
-        // کد خروجی مرحله دوم را اینجا قرار دهید:
+        // کد قفل‌شده خود را اینجا قرار دهید:
         const LOCKED_TOKEN = "کد_خروجی_را_اینجا_بگذارید";
-        const API_URL = "https://github.com";
+        
+        // آدرس دقیق و اصلاح‌شده گیت‌هاب:
+        const API_URL = ["https://", "https://github.com", "/repos/DarkAlpha10/my-archive/contents/notes.json"].join("");
 
         let token = "", sha = "", notes = [];
 
@@ -42,7 +44,7 @@
             const err = document.getElementById("err");
             err.innerText = "در حال بررسی...";
             try {
-                const raw = Uint8Array.from(atob(F7zIzmBRUuMLFl7Moz3la0Obj5NcglvbNj+1Kkd8xMr6LK/l/fPLgRYg4FtQkZzBvHU63ccrYCeHAHQ3h/G5gBkD3yKEQkZsRdzis9vLL+mbt86Y4ZPre0dF5gwMVSV2Dw7/exhNfqEpGOEtd3NKcZGSPr2gPAz7QtlKATT2wIE1wtxlCRnvMVg=), c => c.charCodeAt(0));
+                const raw = Uint8Array.from(atob(Ty+5kCP9XkdAp7LsjOonq7mkPDVrTp2QkHXVI1pk7+zlpi/nstisZ3SmBbndor6hPy+R5Z9QBdWSTV2UUJE7zITFgt4+vCzV5Y9/66gyiobHuaOjA3IY7noD0ewYZd0JIajQz0jEv1+xdh1dQPZ1zWG17nd46TbXVsmlTn9kbGtxPROPN16qADM=), c => c.charCodeAt(0));
                 const enc = new TextEncoder();
                 const km = await crypto.subtle.importKey("raw", enc.encode(p), "PBKDF2", false, ["deriveKey"]);
                 const k = await crypto.subtle.deriveKey({name:"PBKDF2", salt:raw.slice(0,16), iterations:100000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
@@ -59,7 +61,7 @@
                 document.getElementById("app").style.display = "block";
                 show();
             } catch (e) {
-                err.innerText = "رمز اشتباه است یا اتصال برقرار نشد!";
+                err.innerText = "خطا: " + e.message;
             }
         }
 
