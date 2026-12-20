@@ -3,173 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>خزانه شخصی من</title>
+    <title>یادداشت‌های من</title>
     <style>
-        body { font-family: Tahoma, Arial, sans-serif; margin: 0; background-color: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        #login-box { background-color: #1e293b; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center; width: 90%; max-width: 350px; }
-        input, textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #475569; border-radius: 8px; background-color: #334155; color: white; box-sizing: border-box; font-family: inherit; }
-        button { padding: 12px; border: none; border-radius: 8px; color: white; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; }
-        .btn-primary { background-color: #3b82f6; }
-        .btn-primary:hover { background-color: #2563eb; }
-        .btn-add { background-color: #10b981; }
-        .btn-lock { background-color: #ef4444; width: auto; padding: 8px 15px; font-size: 13px; }
-        #error-msg { color: #ef4444; margin-top: 10px; font-size: 14px; display: none; }
-        #app-container { display: none; width: 95%; max-width: 600px; margin: 30px auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .add-box { background-color: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
-        .note-card { background-color: #1e293b; padding: 15px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-right: 4px solid #3b82f6; }
-        .btn-del { background-color: #ef4444; width: auto; padding: 6px 12px; font-size: 12px; }
+        body { font-family: Tahoma, sans-serif; background: #0f172a; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .box { background: #1e293b; padding: 25px; border-radius: 12px; width: 90%; max-width: 450px; }
+        input, textarea { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #475569; background: #334155; color: #fff; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #3b82f6; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; }
+        .note { background: #334155; padding: 12px; border-radius: 8px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .del { width: auto; background: #ef4444; padding: 5px 10px; font-size: 12px; }
     </style>
 </head>
 <body>
 
-    <div id="login-box">
-        <h2>ورود به فضای شخصی</h2>
-        <input type="password" id="token-input" placeholder="کلید دسترسی (Token) را وارد کنید...">
-        <button class="btn-primary" id="login-btn" onclick="connectToGitHub()">اتصال و ورود</button>
-        <p id="error-msg"></p>
+    <div id="login" class="box" style="text-align:center;">
+        <h3>رمز عبور را وارد کنید</h3>
+        <input type="password" id="pass" placeholder="رمز کوتاه...">
+        <button id="btn" onclick="unlock()">ورود</button>
+        <p id="err" style="color:#ef4444; font-size:14px;"></p>
     </div>
 
-    <div id="app-container">
-        <div class="header">
-            <h2>یادداشت‌های آنلاین من</h2>
-            <button class="btn-lock" onclick="location.reload()">خروج و قفل</button>
-        </div>
-
-        <div class="add-box">
-            <input type="text" id="note-title" placeholder="عنوان (مثلاً: شماره خانه)">
-            <textarea id="note-body" rows="3" placeholder="شماره تلفن یا یادداشت..."></textarea>
-            <button class="btn-add" id="save-btn" onclick="addNewNote()">ذخیره مستقیم در گیت‌هاب</button>
-        </div>
-
-        <div id="notes-list"></div>
+    <div id="app" class="box" style="display:none;">
+        <h3>یادداشت‌ها و شماره‌ها</h3>
+        <input id="title" placeholder="عنوان (مثلاً: شماره خانه)">
+        <textarea id="body" rows="2" placeholder="شماره یا متن..."></textarea>
+        <button id="save" style="background:#10b981;" onclick="add()">ذخیره</button>
+        <div id="list"></div>
     </div>
 
     <script>
-        const GITHUB_USERNAME = "DarkAlpha10";
-        const PRIVATE_REPO_NAME = "my-archive";
-        const FILE_PATH = "notes.json";
-        const API_BASE = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
+        // کد خروجی مرحله دوم را اینجا قرار دهید:
+        const LOCKED_TOKEN = "کد_خروجی_را_اینجا_بگذارید";
+        const API_URL = "https://github.com";
 
-        let userToken = "";
-        let currentFileSha = "";
-        let notesList = [];
+        let token = "", sha = "", notes = [];
 
-        async function connectToGitHub() {
-            userToken = document.getElementById("token-input").value.trim();
-            const errorMsg = document.getElementById("error-msg");
-            const loginBtn = document.getElementById("login-btn");
-
-            if (!userToken) return;
-            loginBtn.innerText = "در حال اتصال...";
-            errorMsg.style.display = "none";
-
+        async function unlock() {
+            const p = document.getElementById("pass").value;
+            const err = document.getElementById("err");
+            err.innerText = "در حال بررسی...";
             try {
-                const response = await fetch(API_BASE, {
-                    headers: {
-                        "Authorization": "Bearer " + userToken,
-                        "Accept": "application/vnd.github.v3+json"
-                    }
-                });
+                const raw = Uint8Array.from(atob(F7zIzmBRUuMLFl7Moz3la0Obj5NcglvbNj+1Kkd8xMr6LK/l/fPLgRYg4FtQkZzBvHU63ccrYCeHAHQ3h/G5gBkD3yKEQkZsRdzis9vLL+mbt86Y4ZPre0dF5gwMVSV2Dw7/exhNfqEpGOEtd3NKcZGSPr2gPAz7QtlKATT2wIE1wtxlCRnvMVg=), c => c.charCodeAt(0));
+                const enc = new TextEncoder();
+                const km = await crypto.subtle.importKey("raw", enc.encode(p), "PBKDF2", false, ["deriveKey"]);
+                const k = await crypto.subtle.deriveKey({name:"PBKDF2", salt:raw.slice(0,16), iterations:100000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+                const dec = await crypto.subtle.decrypt({name:"AES-GCM", iv:raw.slice(16,28)}, k, raw.slice(28));
+                token = new TextDecoder().decode(dec);
 
-                if (!response.ok) {
-                    throw new Error("خطا کد: " + response.status + " (مطمئن شوید فایل notes.json در my-archive وجود دارد)");
-                }
+                const res = await fetch(API_URL, { headers: { "Authorization": "Bearer " + token } });
+                if (!res.ok) throw new Error("خطای گیت‌هاب: " + res.status);
+                const data = await res.json();
+                sha = data.sha;
+                notes = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, "")))));
 
-                const data = await response.json();
-                currentFileSha = data.sha;
-
-                const decodedContent = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
-                notesList = JSON.parse(decodedContent);
-
-                document.getElementById("login-box").style.display = "none";
-                document.getElementById("app-container").style.display = "block";
-                renderNotes();
-            } catch (err) {
-                errorMsg.innerText = err.message;
-                errorMsg.style.display = "block";
-                loginBtn.innerText = "اتصال و ورود";
+                document.getElementById("login").style.display = "none";
+                document.getElementById("app").style.display = "block";
+                show();
+            } catch (e) {
+                err.innerText = "رمز اشتباه است یا اتصال برقرار نشد!";
             }
         }
 
-        async function syncWithGitHub() {
-            const saveBtn = document.getElementById("save-btn");
-            saveBtn.innerText = "در حال ذخیره در گیت‌هاب...";
-            saveBtn.disabled = true;
-
-            try {
-                const jsonString = JSON.stringify(notesList, null, 2);
-                const encodedContent = btoa(unescape(encodeURIComponent(jsonString)));
-
-                const response = await fetch(API_BASE, {
-                    method: "PUT",
-                    headers: {
-                        "Authorization": "Bearer " + userToken,
-                        "Accept": "application/vnd.github.v3+json",
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        message: "Update notes via web app",
-                        content: encodedContent,
-                        sha: currentFileSha
-                    })
-                });
-
-                if (!response.ok) throw new Error("خطا در ذخیره");
-
-                const result = await response.json();
-                currentFileSha = result.content.sha;
-                renderNotes();
-            } catch (err) {
-                alert("خطا در ذخیره‌سازی اطلاعات در گیت‌هاب!");
-            } finally {
-                saveBtn.innerText = "ذخیره مستقیم در گیت‌هاب";
-                saveBtn.disabled = false;
-            }
+        async function sync() {
+            const btn = document.getElementById("save");
+            btn.innerText = "در حال ذخیره...";
+            const content = btoa(unescape(encodeURIComponent(JSON.stringify(notes))));
+            const res = await fetch(API_URL, {
+                method: "PUT",
+                headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+                body: JSON.stringify({ message: "update", content: content, sha: sha })
+            });
+            const data = await res.json();
+            sha = data.content.sha;
+            btn.innerText = "ذخیره";
+            show();
         }
 
-        function addNewNote() {
-            const title = document.getElementById("note-title").value.trim();
-            const body = document.getElementById("note-body").value.trim();
-            if (!title && !body) return;
-
-            notesList.unshift({ id: Date.now(), title: title || "یادداشت", body: body });
-            document.getElementById("note-title").value = "";
-            document.getElementById("note-body").value = "";
-            syncWithGitHub();
+        function add() {
+            const t = document.getElementById("title").value, b = document.getElementById("body").value;
+            if (!t && !b) return;
+            notes.unshift({ id: Date.now(), t, b });
+            document.getElementById("title").value = ""; document.getElementById("body").value = "";
+            sync();
         }
 
-        function deleteNote(id) {
-            if (confirm("حذف شود؟")) {
-                notesList = notesList.filter(n => n.id !== id);
-                syncWithGitHub();
-            }
+        function del(id) {
+            notes = notes.filter(n => n.id !== id);
+            sync();
         }
 
-        function renderNotes() {
-            const container = document.getElementById("notes-list");
-            if (notesList.length === 0) {
-                container.innerHTML = "<p style='text-align:center; color:#94a3b8;'>هیچ یادداشتی وجود ندارد.</p>";
-                return;
-            }
-            container.innerHTML = notesList.map(n => `
-                <div class="note-card">
-                    <div>
-                        <strong style="color:#60a5fa; display:block; margin-bottom:5px;">${escapeHtml(n.title)}</strong>
-                        <span style="white-space:pre-wrap;">${escapeHtml(n.body)}</span>
-                    </div>
-                    <button class="btn-del" onclick="deleteNote(${n.id})">حذف</button>
-                </div>
-            `).join("");
+        function show() {
+            document.getElementById("list").innerHTML = notes.map(n => 
+                `<div class="note"><div><b>${n.t}</b><br>${n.b}</div><button class="del" onclick="del(${n.id})">حذف</button></div>`
+            ).join("");
         }
 
-        function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-        }
-
-        document.getElementById("token-input").addEventListener("keypress", function(e) {
-            if (e.key === "Enter") connectToGitHub();
-        });
+        document.getElementById("pass").addEventListener("keypress", e => { if (e.key === "Enter") unlock(); });
     </script>
 </body>
 </html>
