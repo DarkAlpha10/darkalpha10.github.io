@@ -49,6 +49,7 @@
         const GITHUB_USERNAME = "DarkAlpha10";
         const PRIVATE_REPO_NAME = "my-archive";
         const FILE_PATH = "notes.json";
+        const API_BASE = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
 
         let userToken = "";
         let currentFileSha = "";
@@ -64,8 +65,7 @@
             errorMsg.style.display = "none";
 
             try {
-                const apiUrl = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
-                const response = await fetch(apiUrl, {
+                const response = await fetch(API_BASE, {
                     headers: {
                         "Authorization": "Bearer " + userToken,
                         "Accept": "application/vnd.github.v3+json"
@@ -101,8 +101,7 @@
                 const jsonString = JSON.stringify(notesList, null, 2);
                 const encodedContent = btoa(unescape(encodeURIComponent(jsonString)));
 
-                const apiUrl = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
-                const response = await fetch(apiUrl, {
+                const response = await fetch(API_BASE, {
                     method: "PUT",
                     headers: {
                         "Authorization": "Bearer " + userToken,
