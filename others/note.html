@@ -27,7 +27,7 @@
         <h2>ورود به فضای شخصی</h2>
         <input type="password" id="token-input" placeholder="کلید دسترسی (Token) را وارد کنید...">
         <button class="btn-primary" id="login-btn" onclick="connectToGitHub()">اتصال و ورود</button>
-        <p id="error-msg">کلید دسترسی اشتباه است یا اتصال برقرار نشد!</p>
+        <p id="error-msg"></p>
     </div>
 
     <div id="app-container">
@@ -64,15 +64,17 @@
             errorMsg.style.display = "none";
 
             try {
-                const url = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
-                const response = await fetch(url, {
+                const apiUrl = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
+                const response = await fetch(apiUrl, {
                     headers: {
                         "Authorization": "Bearer " + userToken,
                         "Accept": "application/vnd.github.v3+json"
                     }
                 });
 
-                if (!response.ok) throw new Error("خطا در دسترسی");
+                if (!response.ok) {
+                    throw new Error("خطا کد: " + response.status + " (مطمئن شوید فایل notes.json در my-archive وجود دارد)");
+                }
 
                 const data = await response.json();
                 currentFileSha = data.sha;
@@ -84,6 +86,7 @@
                 document.getElementById("app-container").style.display = "block";
                 renderNotes();
             } catch (err) {
+                errorMsg.innerText = err.message;
                 errorMsg.style.display = "block";
                 loginBtn.innerText = "اتصال و ورود";
             }
@@ -98,8 +101,8 @@
                 const jsonString = JSON.stringify(notesList, null, 2);
                 const encodedContent = btoa(unescape(encodeURIComponent(jsonString)));
 
-                const url = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
-                const response = await fetch(url, {
+                const apiUrl = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
+                const response = await fetch(apiUrl, {
                     method: "PUT",
                     headers: {
                         "Authorization": "Bearer " + userToken,
