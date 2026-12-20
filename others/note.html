@@ -64,10 +64,10 @@
             errorMsg.style.display = "none";
 
             try {
-                const url = `https://github.com{GITHUB_USERNAME}/${PRIVATE_REPO_NAME}/contents/${FILE_PATH}`;
+                const url = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
                 const response = await fetch(url, {
                     headers: {
-                        "Authorization": `Bearer ${userToken}`,
+                        "Authorization": "Bearer " + userToken,
                         "Accept": "application/vnd.github.v3+json"
                     }
                 });
@@ -98,11 +98,11 @@
                 const jsonString = JSON.stringify(notesList, null, 2);
                 const encodedContent = btoa(unescape(encodeURIComponent(jsonString)));
 
-                const url = `https://github.com{GITHUB_USERNAME}/${PRIVATE_REPO_NAME}/contents/${FILE_PATH}`;
+                const url = "https://github.com" + GITHUB_USERNAME + "/" + PRIVATE_REPO_NAME + "/contents/" + FILE_PATH;
                 const response = await fetch(url, {
                     method: "PUT",
                     headers: {
-                        "Authorization": `Bearer ${userToken}`,
+                        "Authorization": "Bearer " + userToken,
                         "Accept": "application/vnd.github.v3+json",
                         "Content-Type": "application/json"
                     },
